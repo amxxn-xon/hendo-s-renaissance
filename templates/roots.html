@@ -3,8 +3,8 @@
 {% block content %}
 <h1 class="page-h">Root tree</h1>
 <p class="muted">Words that grow from the same root usually share a core
-meaning. <strong>{{ n_roots }}</strong> roots cover
-<strong>{{ n_rooted }}</strong> words here — click any root to open its
+meaning. <strong>{{ "{:,}".format(n_roots) }}</strong> roots cover
+<strong>{{ "{:,}".format(n_rooted) }}</strong> words here — click any root to open its
 family: an interactive map plus the full list.
 {%- if unrooted %} ({{ unrooted }} little grammar words carry no root in
 the source data — find those under

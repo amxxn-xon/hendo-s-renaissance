@@ -2,7 +2,7 @@
 {% block title %}Browse — {{ meta.get('dict_label','') }} Dictionary{% endblock %}
 {% block content %}
 <h1 class="page-h">All entries</h1>
-<p class="muted">Everything in this dictionary — <strong>{{ total }}</strong>
+<p class="muted">Everything in this dictionary — <strong>{{ "{:,}".format(total) }}</strong>
 entries, page {{ page }} of {{ pages }}.</p>
 <p class="browse-order">Order:
   <a href="{{ url_for('.browse', order='freq') }}"
