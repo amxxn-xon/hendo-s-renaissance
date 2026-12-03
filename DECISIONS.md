@@ -832,3 +832,39 @@ generator between a keystroke and a result — that guarantee is what
 makes the dictionary citable, and every current source is quotable,
 linkable, human-written material. Logged here so the decision is on the
 record rather than silently skipped.
+
+**42. v1.8: visual redesign, docs moved into docs/, README rewritten**
+*(2026-12-03)* · Ameen asked for the repo to be arranged, its docs
+rewritten, and the live site to look better.
+(a) *One visual system.* Every colour, radius and face is now a custom
+property in `static/style.css`, documented in `docs/design.md`; components
+read tokens, never literals. The manuscript idea stays (ink on vellum,
+rubric red as the one accent, gold used sparingly) but the type is now
+Source Serif 4 for reading, IBM Plex Sans for interface, and Noto Serif
+Malayalam (was Noto Sans) so Malayalam matches the reading text. Radii are
+3/5/7px with no pill shapes, surfaces flat with hairlines: restrained and
+academic, per Ameen's stated taste. Fonts load in one request per
+dictionary, so Syriac pages no longer fetch Arabic faces.
+(b) *Layout.* The header gains the site name (Hendo's Renaissance),
+section tabs with an active state, and a search hint; entries open on a
+headword plate (headword right, readings and badges left); browse,
+candidates and root lists are hairline-ruled rows; the home page puts
+the keyboard and word of the day side by side; the footer is two
+columns. Counts show thousands separators.
+(c) *Behaviour unchanged.* No route, query, store or test changed; every
+string the tests assert on is kept. All five suites green (9/6/6/28/20).
+Two small fixes: `rootgraph.js` keeps every bubble inside the frame with
+a 10px margin (unfolded children could be drawn half outside the box and
+clipped), and the Arabic search placeholder ends in an LRM so its
+ellipsis no longer jumps to the front in the RTL field.
+(d) *Docs.* `README.md` is now a landing page (live links, at-a-glance
+figures, screenshots, quick start, layout, test table). Long-form
+material moved to `docs/architecture.md`, `docs/data-and-licences.md` and
+`docs/deployment.md`; `docs/design.md` is new; `ARABIC_PORT.md` became
+`docs/arabic-port.md` (earlier entries here still cite the old name).
+Stale facts corrected on the way: the online panel no longer lists CAL
+(removed in №33), Arabic gloss coverage is the full-store 14,961/19,886,
+and the version.
+(e) *Deliberately not moved.* Python modules stay where they are:
+`gunicorn app:app`, every documented command, and the tests' imports
+depend on those paths, so relocating them would be churn with no gain.

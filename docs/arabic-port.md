@@ -1,6 +1,6 @@
 # The Arabic port — Arabic → Malayalam over the same machinery
 
-This is the swappable-backbone contract (README §"Porting to Arabic",
+This is the swappable-backbone contract (see `docs/architecture.md` and the
 `suriyani/backbone.py` docstring) made real: a second dictionary from a
 second source language, sharing the store schema, the lookup, the app,
 the Olam pivot, the rule-table engine, and the exporter with the Syriac
@@ -10,7 +10,7 @@ behaviour.
 ## Run it
 
 ```
-python3 compile_arabic.py build --top 150   # QAC + camel + Olam → data/dictionary_ar.db
+python3 compile_arabic.py build --top 100000   # QAC + camel + Olam → data/dictionary_ar.db
 python3 compile_arabic.py stats
 python3 app.py                              # http://127.0.0.1:5000/arabic/
 python3 export_dictpress.py data/dictionary_ar.db data/dictpress_import_ar.csv
@@ -70,8 +70,9 @@ Abu Dhabi — chosen over calima-msa precisely on the redistribution axis
 
 ## Honest gaps
 
-Gloss coverage is 73/150 entries: function words match exactly or not at
-all, and MSA proper-noun rows are gated, so misses are honest rather than
+Gloss coverage was 73/150 in the first 150-entry build and is 14,961 of
+19,886 word forms (75%) in the full-Qur'an store: function words match
+exactly or not at all, and MSA proper-noun rows are gated, so misses are honest rather than
 wrong (DECISIONS №20). The upgrade path is QAC's own GPL word-by-word
 English. Both transliteration tables are DRAFT v0 with **no vetting
 reference assigned** — the Kerala-usage anchors and their collisions are

@@ -14,7 +14,7 @@ see DECISIONS.md.
 
 Licence note: SEDRA III is (c) 1996 George A. Kiraz, free for personal and
 academic use; publications must carry the acknowledgment formula reproduced
-in data/sedra3/SEDRA3.DOC. See README.md § Licences.
+in data/sedra3/SEDRA3.DOC. See README.md § Licences and docs/data-and-licences.md.
 """
 
 from __future__ import annotations
