@@ -12,7 +12,7 @@ pronunciation. If a word isn't here yet, it says so honestly, and your
 search helps decide what gets added next.</p>
 
 <p class="muted">Version {{ version }} · this copy was built on
-{{ meta.get('built_at','—') }} and covers
+{{ meta.get('built_at','—')[:10] }} and covers
 {%- if meta.get('top_n','0')|int > total|int %} every word of
 {{ meta.get('corpus','the corpus') }} — {{ total }} distinct word forms
 {%- else %} the {{ meta.get('top_n','—') }} most frequent words of
@@ -78,7 +78,7 @@ badge until then.</p>
 <p class="muted">Widening the dictionary happens offline, never on this
 site:</p>
 <pre>python compile.py fetch-vocalised   # eastern/western Unicode from SEDRA IV
-python compile.py build --top 300   # widen coverage, rerun anytime</pre>
+python compile.py build --top 100000   # rebuild: every word form of the corpus</pre>
 {% else %}
 <p><strong>Quranic Arabic Corpus</strong> morphology 0.4 (© 2011 Kais Dukes,
 GNU GPL) — headwords, lemmas, roots, and morphology all come from here,
@@ -107,7 +107,7 @@ shown carry the <span class="badge b-draft">draft</span> badge until then.</p>
 <h2 class="lab">For the project team</h2>
 <p class="muted">Widening the dictionary happens offline, never on this
 site:</p>
-<pre>python compile_arabic.py build --top 300   # widen coverage, rerun anytime</pre>
+<pre>python compile_arabic.py build --top 100000   # rebuild: every word form of the corpus</pre>
 {% endif %}
 </details>
 

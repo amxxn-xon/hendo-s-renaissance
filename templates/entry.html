@@ -20,37 +20,43 @@
 {% endif %}
 
 <article class="entry">
-  <div class="hw-block">
-    <h1 class="{{ cfg.font_class }} hw">{{ e.headword_eastern or e.headword_bare }}</h1>
-    {% if not e.headword_eastern %}
-    <span class="badge b-pending" title="{{ provenance_text(e.provenance.get('headword_eastern')) }}">Madnhāyā vocalisation pending SEDRA IV fetch</span>
-    {% endif %}
-    <div class="hw-tools">
-      {% if e.root_id %}<a class="pill pill-go"
-        href="{{ url_for('.root_card', root_id=e.root_id) }}"
-        title="See this word's whole root family as an interactive map">⬡ Root family</a>{% endif %}
-      {% if e.lexeme_id and form_count and form_count > 1 %}<a class="pill"
-        href="{{ url_for('.lemma', lexeme_id=e.lexeme_id) }}"
-        title="Every compiled form of this word">All {{ form_count }} forms</a>{% endif %}
-      <button type="button" class="copy-hw pill"
-        data-copy="{{ e.headword_eastern or e.headword_bare }}"
-        title="Copy the headword's Unicode to the clipboard">Copy headword</button>
+  <header class="hw-block">
+    <div class="hw-row">
+      <h1 class="{{ cfg.font_class }} hw">{{ e.headword_eastern or e.headword_bare }}</h1>
+      <div class="tri">
+        {% if e.pos %}<span class="hw-pos">{{ e.pos }}</span>{% endif %}
+        {% if e.translit_ml %}
+          <span class="tri-item"><span class="ml tri-ml" title="{{ provenance_text(e.provenance.get('translit_ml')) }}">{{ e.translit_ml }}</span>{{ confidence_badge(e.confidence.get('translit_ml')) }}</span>
+        {% endif %}
+        {% if e.translit_lat %}
+          <span class="tri-item"><span class="tri-lat" title="{{ provenance_text(e.provenance.get('translit_lat')) }}">{{ e.translit_lat }}</span>{{ confidence_badge(e.confidence.get('translit_lat')) }}</span>
+        {% endif %}
+        {% if e.translit_ipa %}
+          <span class="tri-item"><span class="ipa" title="{{ provenance_text(e.provenance.get('translit_ipa')) }}">/{{ e.translit_ipa }}/</span>{{ confidence_badge(e.confidence.get('translit_ipa')) }}</span>
+        {% endif %}
+      </div>
     </div>
-  </div>
+    <div class="hw-foot">
+      {% if not e.headword_eastern %}
+      <span class="badge b-pending" title="{{ provenance_text(e.provenance.get('headword_eastern')) }}">Madnhāyā vocalisation pending SEDRA IV fetch</span>
+      {% endif %}
+      <div class="hw-tools">
+        {% if e.root_id %}<a class="pill pill-go"
+          href="{{ url_for('.root_card', root_id=e.root_id) }}"
+          title="See this word's whole root family as an interactive map">Root family</a>{% endif %}
+        {% if e.lexeme_id and form_count and form_count > 1 %}<a class="pill"
+          href="{{ url_for('.lemma', lexeme_id=e.lexeme_id) }}"
+          title="Every compiled form of this word">All {{ form_count }} forms</a>{% endif %}
+        <button type="button" class="copy-hw pill"
+          data-copy="{{ e.headword_eastern or e.headword_bare }}"
+          title="Copy the headword's Unicode to the clipboard">Copy headword</button>
+      </div>
+    </div>
+  </header>
 
-  <div class="tri">
-    {% if e.translit_ml %}
-      <span class="ml tri-ml" title="{{ provenance_text(e.provenance.get('translit_ml')) }}">{{ e.translit_ml }}</span>{{ confidence_badge(e.confidence.get('translit_ml')) }}
-    {% endif %}
-    {% if e.translit_lat %}
-      <span class="tri-lat" title="{{ provenance_text(e.provenance.get('translit_lat')) }}">{{ e.translit_lat }}</span>{{ confidence_badge(e.confidence.get('translit_lat')) }}
-    {% endif %}
-    {% if e.translit_ipa %}
-      <span class="ipa" title="{{ provenance_text(e.provenance.get('translit_ipa')) }}">/{{ e.translit_ipa }}/</span>{{ confidence_badge(e.confidence.get('translit_ipa')) }}
-    {% endif %}
-  </div>
-
+  {% if e.gloss_en or e.gloss_ml %}
   <section class="senses">
+    <h2 class="lab">Meaning</h2>
     {% if e.gloss_en %}
       <p class="gloss-en">{{ e.gloss_en }} {{ confidence_badge(e.confidence.get('gloss_en')) }}</p>
     {% endif %}
@@ -65,6 +71,7 @@
       <p class="muted">No Malayalam draft — the Olam pivot found no match for this English gloss.</p>
     {% endif %}
   </section>
+  {% endif %}
 
   <section class="grammar">
     <h2 class="lab">Grammar</h2>

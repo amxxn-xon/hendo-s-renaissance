@@ -301,6 +301,9 @@
     }
 
     // --- one-time relaxation to find good anchors ---------------------------
+    // EDGE keeps bubbles (plus their bob and selection ring) clear of the
+    // frame, so nothing is drawn clipped against the box's edge.
+    var EDGE = 10;
     function relax() {
       var i, j, n, m, dx, dy, dist, f, overlap, px, py;
       for (i = 0; i < nodes.length; i++) {
@@ -335,8 +338,8 @@
       }
       for (i = 0; i < nodes.length; i++) {
         n = nodes[i];
-        n.x = Math.min(W - n.r, Math.max(n.r, n.x));
-        n.y = Math.min(H - n.r, Math.max(n.r, n.y));
+        n.x = Math.min(W - n.r - EDGE, Math.max(n.r + EDGE, n.x));
+        n.y = Math.min(H - n.r - EDGE, Math.max(n.r + EDGE, n.y));
       }
     }
     for (var k = 0; k < 220; k++) relax();
@@ -358,6 +361,10 @@
         } else {
           ax = (n.parent ? n.parent.ax : center.x) + n.ox;
           ay = (n.parent ? n.parent.ay : center.y) + n.oy;
+          /* unfolded children hang off their hub's anchor and can land
+             past the frame; keep every bubble whole inside the box */
+          ax = Math.min(W - n.r - EDGE, Math.max(n.r + EDGE, ax));
+          ay = Math.min(H - n.r - EDGE, Math.max(n.r + EDGE, ay));
         }
         n.ax = ax; n.ay = ay;
         n.bx = ax + Math.sin(t / 900 + n.phase) * AMP;
@@ -409,8 +416,8 @@
         if (!n.dragging) return;
         var rect = box.getBoundingClientRect();
         var nx = ev.clientX - rect.left, ny = ev.clientY - rect.top;
-        nx = Math.min(W - n.r, Math.max(n.r, nx));
-        ny = Math.min(H - n.r, Math.max(n.r, ny));
+        nx = Math.min(W - n.r - EDGE, Math.max(n.r + EDGE, nx));
+        ny = Math.min(H - n.r - EDGE, Math.max(n.r + EDGE, ny));
         if (Math.abs(nx - n.x) + Math.abs(ny - n.y) > 3) moved = true;
         n.x = nx; n.y = ny;
         if (reduced) draw(0);

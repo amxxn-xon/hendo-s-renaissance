@@ -3,16 +3,20 @@
 {% block title %}{{ citation.lemma or citation.headword_bare }} — forms — {{ meta.get('dict_label','') }} Dictionary{% endblock %}
 {% block content %}
 <p class="context"><a href="{{ url_for('.browse') }}">← All entries</a>{% if citation.root %}
-  · <a href="{{ url_for('.root_card', root_id=citation.root_id) }}">root {{ citation.root }}</a>{% endif %}</p>
+  · <a href="{{ url_for('.root_card', root_id=citation.root_id) }}">root <span class="{{ cfg.font_class }}">{{ citation.root }}</span></a>{% endif %}</p>
 
 <article class="entry">
-  <div class="hw-block">
-    <h1 class="{{ cfg.font_class }} hw">{{ citation.lemma or citation.headword_eastern or citation.headword_bare }}</h1>
-    <div class="hw-tools"><span class="chip">dictionary form ·
-      {{ forms|length }} form{{ 's' if forms|length != 1 }} in this dictionary</span></div>
-  </div>
-  {% if citation.gloss_en %}<p class="gloss-en">{{ citation.gloss_en }}</p>{% endif %}
-  {% if citation.pos %}<p class="muted rootcard-lede">{{ citation.pos }}</p>{% endif %}
+  <header class="hw-block">
+    <div class="hw-row">
+      <h1 class="{{ cfg.font_class }} hw">{{ citation.lemma or citation.headword_eastern or citation.headword_bare }}</h1>
+      <div class="tri">
+        <span class="hw-pos">dictionary form</span>
+        {% if citation.pos %}<span class="tri-item">{{ citation.pos }}</span>{% endif %}
+        <span class="tri-item muted">{{ forms|length }} form{{ 's' if forms|length != 1 }} in this dictionary</span>
+      </div>
+    </div>
+  </header>
+  {% if citation.gloss_en %}<p class="gloss-en lemma-gloss">{{ citation.gloss_en }}</p>{% endif %}
 
   <section>
     <h2 class="lab">Every form in this dictionary</h2>

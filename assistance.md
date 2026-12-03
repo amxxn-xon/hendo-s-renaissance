@@ -104,6 +104,14 @@ this repo). Do not suggest scope expansions casually.
   assimilation, chillu gemination for r); every *convention* lives in
   the editable TSVs.
 - **Misses persist across rebuilds** (№15) — they size the next compile.
+- **Docs live in `docs/`** (architecture, data and licences, deployment,
+  design, Arabic port); `README.md` is the landing page. After a rebuild,
+  keep the README's "At a glance" figures in step with the stores (№42).
+- **Front end is token-driven** (№42): every colour, radius and face is a
+  custom property in `static/style.css`, documented in `docs/design.md`.
+  Components read tokens, never literals; the light and dark blocks are
+  edited together. Several `test_app.py` checks assert on page text, so
+  copy edits need the suite run.
 
 ## Commands
 

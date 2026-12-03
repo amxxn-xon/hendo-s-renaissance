@@ -4,12 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not found</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <script>try { var t = localStorage.getItem("theme");
       if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 </head>
 <body>
-<main>
+<header class="site">
+  <div class="topbar"><div class="wrap topbar-in">
+    <a class="house" href="/">Hendo’s Renaissance</a>
+    <span class="house-sub">Hendo Projects · IIT Goa</span>
+  </div></div>
+</header>
+<main class="wrap">
 <h1 class="page-h">That isn't a page here</h1>
 <p>Nothing lives at this address. The dictionaries are at
 <a href="/syriac/">East Syriac → Malayalam</a> and

@@ -4,12 +4,16 @@
 <p class="context"><a href="{{ url_for('.roots') }}">← All roots</a></p>
 
 <article class="entry">
-  <div class="hw-block">
-    <h1 class="{{ cfg.font_class }} hw">{{ root }}</h1>
-    <div class="hw-tools"><span class="chip">root ·
-      {{ n_words }} word{{ 's' if n_words != 1 }} in this dictionary ·
-      {{ total_freq }}× in {{ meta.get('corpus_label','the corpus') }}</span></div>
-  </div>
+  <header class="hw-block">
+    <div class="hw-row">
+      <h1 class="{{ cfg.font_class }} hw">{{ root }}</h1>
+      <div class="tri">
+        <span class="hw-pos">root</span>
+        <span class="tri-item">{{ n_words }} word{{ 's' if n_words != 1 }} in this dictionary</span>
+        <span class="tri-item muted">{{ total_freq }}× in {{ meta.get('corpus_label','the corpus') }}</span>
+      </div>
+    </div>
+  </header>
 
   <p class="muted rootcard-lede">Words that grow from the same root usually
   share a core meaning. Each outlined circle is one dictionary form —

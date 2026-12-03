@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 #: Single source of truth for the app version — rendered in the header
 #: badge (base.html via app.py's context processor) and sent as the
 #: User-Agent version by online_lookup.py.
-VERSION = "1.7"
+VERSION = "1.8"
 
 
 def build_syriac_keyboard() -> dict:

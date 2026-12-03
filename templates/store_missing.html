@@ -9,7 +9,7 @@
       if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 </head>
 <body>
-<main>
+<main class="wrap">
 <h1 class="page-h">The {{ slug }} dictionary hasn't been compiled yet</h1>
 <p>This dictionary's store (<code>data/{{ 'dictionary.db' if slug == 'syriac' else 'dictionary_ar.db' }}</code>)
 doesn't exist. The app only ever serves what was compiled offline — build it first:</p>

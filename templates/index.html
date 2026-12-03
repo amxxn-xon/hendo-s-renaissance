@@ -1,24 +1,26 @@
 {% extends "base.html" %}
 {% block content %}
+{%- set script_name = 'Syriac' if cfg.slug == 'syriac' else 'Arabic' %}
 <section class="hero">
   <p class="lede">Type a word in the search box above — in
-  {{ 'Syriac' if cfg.slug == 'syriac' else 'Arabic' }}, or just spell it out
-  in English letters or Malayalam. Or wander: follow a word's family in the
+  {{ script_name }}, or just spell it out in English letters or Malayalam. Or
+  wander: follow a word's family in the
   <a href="{{ url_for('.roots') }}">root tree</a>, leaf through
   <a href="{{ url_for('.browse') }}">everything</a>, or open a
   <a href="{{ url_for('.random_entry') }}">random entry</a>. Every entry was
   prepared ahead of time from {{ meta.get('sources_label', 'trusted sources') }};
   this site never invents an answer on the spot.</p>
-  <div class="stats">
-    <a class="stat" href="{{ url_for('.browse') }}"><b>{{ total }}</b> entries</a>
-    <a class="stat" href="{{ url_for('.roots') }}"><b>{{ n_roots }}</b> roots</a>
-    <span class="stat"><b>{{ n_lemmas }}</b> lemmas</span>
-    <a class="stat stat-go" href="{{ url_for('.random_entry') }}">Random entry →</a>
+
+  <div class="figures">
+    <a class="fig" href="{{ url_for('.browse') }}"><b>{{ "{:,}".format(total) }}</b><span>entries</span></a>
+    <a class="fig" href="{{ url_for('.roots') }}"><b>{{ "{:,}".format(n_roots) }}</b><span>roots</span></a>
+    <span class="fig"><b>{{ "{:,}".format(n_lemmas) }}</b><span>lemmas</span></span>
+    <a class="fig fig-go" href="{{ url_for('.random_entry') }}"><b>Random</b><span>open any entry →</span></a>
   </div>
   <p class="coverage muted">
   {%- if meta.get('top_n','0')|int > total|int -%}
   Covers <strong>every word</strong> of {{ meta.get('corpus_label', 'the corpus') }}
-  — all <strong>{{ total }}</strong> distinct word forms.
+  — all <strong>{{ "{:,}".format(total) }}</strong> distinct word forms.
   {%- else -%}
   Covers the <strong>{{ meta.get('top_n','?') }}</strong> most frequent words
   of <em>{{ meta.get('corpus_label', 'the corpus') }}</em>
@@ -27,28 +29,36 @@
   how often they appear across the whole New Testament (<em>Lexical Aids to
   the Syriac New Testament</em>){% endif %} — and it grows with every update.
   {%- endif -%}</p>
-  <details class="kbd-details" open>
-    <summary>⌨ On-screen {{ 'Syriac' if cfg.slug == 'syriac' else 'Arabic' }} keyboard <span class="muted">(click to hide)</span></summary>
-    <div id="kmw-status" class="kbd-status"></div>
-    <div id="kbd" class="kbd" aria-label="On-screen {{ 'Syriac' if cfg.slug == 'syriac' else 'Arabic' }} reference keyboard"></div>
-  </details>
 </section>
 
-{% if wotd %}
-<section>
-  <h2 class="lab">Word of the day</h2>
-  <a class="card wotd" href="{{ url_for('.entry', word_id=wotd.word_id) }}">
-    <span class="{{ cfg.font_class }} card-hw wotd-hw">{{ wotd.headword_eastern or wotd.headword_bare }}</span>
-    {% if wotd.translit_ml %}<span class="ml card-ml">{{ wotd.translit_ml }}</span>{% endif %}
-    <span class="card-gloss">{{ (wotd.gloss_en or '—').split(';')[0] }}</span>
-    <span class="chip">{{ wotd.pos }} · {{ wotd.freq }}× {{ meta.get('freq_label','') }}</span>
-  </a>
-</section>
-{% endif %}
+<div class="home-grid">
+  <section class="home-kbd">
+    <details class="kbd-details" open>
+      <summary><span class="lab lab-inline">On-screen {{ script_name }} keyboard</span>
+        <span class="muted summary-hint">tap to type · click to hide</span></summary>
+      <div id="kmw-status" class="kbd-status"></div>
+      <div id="kbd" class="kbd" aria-label="On-screen {{ script_name }} reference keyboard"></div>
+    </details>
+  </section>
+
+  {% if wotd %}
+  <section class="home-wotd">
+    <h2 class="lab">Word of the day</h2>
+    <a class="card wotd" href="{{ url_for('.entry', word_id=wotd.word_id) }}">
+      <span class="{{ cfg.font_class }} card-hw wotd-hw">{{ wotd.headword_eastern or wotd.headword_bare }}</span>
+      <span class="wotd-body">
+        {% if wotd.translit_ml %}<span class="ml card-ml">{{ wotd.translit_ml }}</span>{% endif %}
+        <span class="card-gloss">{{ (wotd.gloss_en or '—').split(';')[0] }}</span>
+        <span class="chip">{{ wotd.pos }} · {{ wotd.freq }}× {{ meta.get('freq_label','') }}</span>
+      </span>
+    </a>
+  </section>
+  {% endif %}
+</div>
 
 <details class="cards-details">
   <summary><span class="lab lab-inline">Common words — most frequent first</span>
-    <span class="muted">(click to show)</span></summary>
+    <span class="muted summary-hint">click to show</span></summary>
   <div class="cards">
   {% for s in samples %}
     <a class="card" href="{{ url_for('.entry', word_id=s.word_id) }}">

@@ -1,7 +1,7 @@
 # Render Blueprint — deploy the compiled dictionary as an always-on Flask
-# web service. See README "Hosting on Render". Both SQLite stores are
+# web service. See docs/deployment.md. Both SQLite stores are
 # committed to the repo and served read-only; miss-logging writes to the
-# instance filesystem (ephemeral on the free plan — see the README note).
+# instance filesystem (ephemeral on the free plan — see docs/deployment.md).
 services:
   - type: web
     name: suriyani-malayalam-dictionary
